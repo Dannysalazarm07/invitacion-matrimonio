@@ -178,13 +178,85 @@ summary:focus-visible {
   position: relative;
   z-index: 1;
   width: min(100%, 27rem);
-  padding: 3rem 1.5rem;
+  padding: 2rem 1.5rem 1.5rem;
   border: 1px solid rgb(185 154 98 / 72%);
   border-radius: var(--radius-card);
   background: rgb(255 253 248 / 96%);
   box-shadow: var(--shadow-card);
   text-align: center;
   transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.envelope-date {
+  position: relative;
+  width: min(100%, 22rem);
+  margin: 0.75rem auto 0.85rem;
+  padding-top: 0.65rem;
+}
+
+.envelope-date::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.75rem;
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--color-gold);
+  content: "";
+}
+
+.envelope-date__content {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  color: var(--color-navy);
+}
+
+.envelope-date__weekday {
+  color: var(--color-gold-ink);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.envelope-date__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.envelope-date__day {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.envelope-date__divider {
+  width: 1px;
+  height: 1.45rem;
+  background: rgb(185 154 98 / 55%);
+}
+
+.envelope-date__month-year {
+  display: grid;
+  justify-items: start;
+  gap: 0.12rem;
+}
+
+.envelope-date__month {
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.envelope-date__year {
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
 }
 
 .envelope-card::before {
@@ -211,7 +283,7 @@ summary:focus-visible {
 
 .envelope-icon {
   display: block;
-  margin: 1.25rem 0;
+  margin: 0.8rem 0;
   color: var(--color-gold);
   font-family: var(--font-display);
   font-size: 2.6rem;
@@ -231,8 +303,8 @@ summary:focus-visible {
   line-height: 1.12;
 }
 
-.envelope-card p {
-  margin: 0 auto 1.75rem;
+.envelope-card #envelope-intro > p {
+  margin: 0 auto 1.25rem;
   color: var(--color-muted);
 }
 
@@ -1611,7 +1683,7 @@ body.page-locked .scroll-cue {
 
 @media (min-width: 44rem) {
   .envelope-card {
-    padding: 3.5rem 3rem;
+    padding: 2rem 2rem 1.5rem;
   }
 
   .event-grid {
@@ -1736,6 +1808,12 @@ body.page-locked .scroll-cue {
 
   .invite-envelope {
     width: min(15rem, 78vw);
+  }
+}
+
+@media (max-height: 44rem) {
+  .envelope-screen {
+    align-items: start;
   }
 }
 

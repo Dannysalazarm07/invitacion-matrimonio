@@ -79,6 +79,21 @@ function populateInvitation() {
   }).format(date);
   byId("wedding-date").textContent =
     formattedDate.replace(/^./u, (letter) => letter.toLocaleUpperCase("es-CO"));
+  const envelopeDateParts = new Intl.DateTimeFormat("es-CO", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: wedding.timeZone,
+  }).formatToParts(date);
+  const getDatePart = (type) =>
+    envelopeDateParts.find((part) => part.type === type)?.value ?? "";
+  byId("envelope-countdown-date").dateTime = wedding.date.slice(0, 10);
+  byId("envelope-countdown-weekday").textContent =
+    getDatePart("weekday").replace(/^./u, (letter) => letter.toLocaleUpperCase("es-CO"));
+  byId("envelope-countdown-day").textContent = getDatePart("day");
+  byId("envelope-countdown-month").textContent = getDatePart("month");
+  byId("envelope-countdown-year").textContent = getDatePart("year");
   byId("countdown-event-date").textContent =
     formattedDate.replace(/^./u, (letter) => letter.toLocaleUpperCase("es-CO"));
   byId("countdown-event-details").textContent =
@@ -152,7 +167,6 @@ function personalizeRsvpLinks(guestName) {
   });
 }
 
-// La cuenta se calcula a partir de una fecha ISO con zona horaria explícita.
 function startCountdown() {
   const targetTime = new Date(wedding.date).getTime();
   const output = {
