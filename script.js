@@ -34,7 +34,7 @@ const wedding = {
 const invitedGuests = JSON.parse(
   new TextDecoder("utf-8").decode(
     Uint8Array.from(
-      atob("WyJEaW9zIiwiRXZhIiwiSm9zZSBEYW5pZWwiLCJKaG9uIEFsZXhhbmRlciIsIkNhcmxvcyBBbmRyw6lzIiwiRWxpemFiZXRoIiwiTWFyaW5lbGJhIiwiQWlkZSIsIkhlbnJ5IEplbnJ5IEhlbnJpIEplbnJpIiwiSnVsaWV0aCBUYXRpYW5hIiwiTmFuYSBNYXJpYSBHbGV5ZGlzIiwiTGliYXJkbyIsIk5vZWwiLCJBbmdlbCIsIlNhbXVlbCBBbnRvbmlvIiwiTHV6IERhcnkiLCJWaXZpYW5hIEdpbm5ldGgiLCJNaWd1ZWwgQW5kcsOpcyIsIklsZGEiLCJKZW5uaSBZZW5pIEplbm55IEplbmkgWWVubmkiLCJFbHNhIiwiSXZhbiBEYXLDrW8iLCJNYXJpYSBkZWwgQ2FybWVuIiwiTHVpcyBBbGJlcnRvIiwiTHVpc2EgTWFyaWEiLCJDYW1pbG8gQWxiZXJ0byIsIk1pcmlhbSIsIkNhcm1lbiIsIkd1aWRvIEZlcm5hbmRvIiwiTWFnYWxseSIsIllvbGFuZGEiLCJFZHVhcmRvIiwiRGFuaWVsIEVkdWFyZG8iLCJKb3NlIEx1aXMiLCJDYXJtZW4gUmFxdWVsIiwiR2lvdmFueSIsIlNlYmFzdGlhbiIsIkxpbmEgQWxlamFuZHJhIiwiSnVhbiBDYXJsb3MiLCJNYXJ0aGEiLCJSYcO6bCBFcm5lc3RvIiwiRGl2YSIsIlJhw7psIEFsYmVydG8iLCJDbGF1ZGlhIiwiTWFyaWEgZGVsIFBpbGFyIiwiRWxtZXIgSmVhbiIsIkdpb3Zhbm5hIiwiSnVhbiBDYXJsb3MiLCJEYW5pZWxhIiwiSnVhbiBGZWxpcGUiLCJKb3NlIEJlcm5hcmRvIiwiTmF0YWxpYSIsIkdlcm3DoW4iLCJHbG9yaWEiLCJOb3JtYSIsIlJvc21lcnkiLCJFc3RlZmFuw61hIiwiTmljb2xhcyIsIk5hdGhhbGlhIE1hcmNlbGEiLCJBdXJhIiwiQW5kcsOpcyBNYXVyaWNpbyIsIkp1bGlhbmEiLCJDcmlzdGlhbiBNYXVyaWNpbyIsIkp1YW4gR3VpbGxlcm1vIiwiTWFybGVueSIsIk5hbmN5IiwiQWxlamFuZHJhIl0="),
+      atob("WyJEaW9zIiwiRXZhIiwiSm9zZSBEYW5pZWwiLCJKaG9uIEFsZXhhbmRlciIsIkNhcmxvcyBBbmRyw6lzIiwiRWxpemFiZXRoIiwiTWFyaW5lbGJhIiwiQWlkZSIsIkhlbnJ5IEplbnJ5IEhlbnJpIEplbnJpIiwiSnVsaWV0aCBUYXRpYW5hIiwiTmFuYSBNYXJpYSBHbGV5ZGlzIiwiTGliYXJkbyIsIk5vZWwiLCJBbmdlbCIsIlNhbXVlbCBBbnRvbmlvIiwiTHV6IERhcnkiLCJWaXZpYW5hIEdpbm5ldGgiLCJNaWd1ZWwgQW5kcsOpcyIsIklsZGEiLCJKZW5uaSBZZW5pIEplbm55IEplbmkgWWVubmkiLCJFbHNhIiwiSXZhbiBEYXLDrW8iLCJNYXJpYSBkZWwgQ2FybWVuIiwiTHVpcyBBbGJlcnRvIiwiTHVpc2EgTWFyaWEiLCJDYW1pbG8gQWxiZXJ0byIsIk1pcmlhbSIsIkNhcm1lbiIsIkd1aWRvIEZlcm5hbmRvIiwiTWFnYWxseSIsIllvbGFuZGEiLCJFZHVhcmRvIiwiRGFuaWVsIEVkdWFyZG8iLCJKb3NlIEx1aXMiLCJDYXJtZW4gUmFxdWVsIiwiR2lvdmFueSIsIlNlYmFzdGlhbiIsIkxpbmEgQWxlamFuZHJhIiwiSnVhbiBDYXJsb3MiLCJNYXJ0aGEiLCJSYcO6bCBFcm5lc3RvIiwiRGl2YSIsIlJhw7psIEFsYmVydG8iLCJDbGF1ZGlhIiwiTWFyaWEgZGVsIFBpbGFyIiwiRWxtZXIgSmVhbiIsIkdpb3Zhbm5hIiwiSnVhbiBDYXJsb3MiLCJEYW5pZWxhIiwiSnVhbiBGZWxpcGUiLCJKb3NlIEJlcm5hcmRvIiwiTmF0YWxpYSIsIkdlcm3DoW4iLCJHbG9yaWEiLCJOb3JtYSIsIlJvc21lcnkiLCJFc3RlZmFuw61hIiwiTmljb2xhcyIsIk5hdGhhbGlhIE1hcmNlbGEiLCJBdXJhIiwiQW5kcsOpcyBNYXVyaWNpbyIsIkp1bGlhbmEiLCJDcmlzdGlhbiBNYXVyaWNpbyIsIkp1YW4gR3VpbGxlcm1vIiwiTWFybGVueSIsIk5hbmN5IiwiQWxlamFuZHJhIiwiR29uemFsbyIsIkNhbWlsbyIsIkFuZGVyc29uIEFuZHLDqXMiLCJNaXJleWEiLCJBbGJhIE1hcmluYSIsIkFuZ2VsIENhw7FvbiIsIk1pZ3VlbCBUb3JyZXMiLCJHbG9yaWEgQ2hhdmFycm8iXQ=="),
       (character) => character.charCodeAt(0),
     ),
   ),
@@ -272,16 +272,18 @@ function validateGuest(event) {
 
 function updateMusicButton() {
   const button = byId("music-toggle");
+  const isPlaying = musicEnabled && musicHasStarted;
   button.setAttribute(
     "aria-label",
-    `${musicEnabled ? "Pausar" : "Reproducir"} música de fondo`,
+    `${isPlaying ? "Pausar" : "Reproducir"} música de fondo`,
   );
-  button.setAttribute("aria-pressed", String(musicEnabled));
+  button.setAttribute("aria-pressed", String(isPlaying));
 }
 
 function reportMusicError(error) {
   console.error("No se pudo reproducir la música de fondo.", error);
   musicHasStarted = false;
+  updateMusicButton();
 }
 
 function replayBackgroundMusic() {
@@ -301,8 +303,12 @@ function startBackgroundMusic() {
   }
 
   music.volume = 0.07;
-  musicHasStarted = true;
-  music.play().catch(reportMusicError);
+  music.play()
+    .then(() => {
+      musicHasStarted = true;
+      updateMusicButton();
+    })
+    .catch(reportMusicError);
 }
 
 function toggleBackgroundMusic() {
