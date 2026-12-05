@@ -102,6 +102,10 @@ function populateInvitation() {
   setMapLinks("ceremony", wedding.ceremony.address);
   setMapLinks("reception", wedding.reception.address);
   byId("ceremony-maps").href = "https://maps.app.goo.gl/HP46JBwo4UwbVzDv5";
+  byId("ceremony-waze").href =
+    "https://waze.com/ul?ll=4.4533717%2C-75.1375167&navigate=yes";
+  byId("reception-waze").href =
+    "https://waze.com/ul?ll=4.4433795%2C-75.159633&navigate=yes";
   byId("reception-maps").href = "https://maps.app.goo.gl/gGackCmzvwYRca2SA?g_st=aw";
   configureRsvp();
 }
