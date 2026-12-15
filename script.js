@@ -12,7 +12,7 @@ const wedding = {
   ceremony: {
     time: "3:30 p. m.",
     place: "Casablanca Casa de Retiro",
-    address: "Carrera 14 #153-45, barrio Salado, Ibagué, Tolima",
+    address: "Carrera 14 #153-45, barrio Salado, Ibagué, Tolima. Queda más abajo de Lagos Club ConfaTolima.",
   },
   reception: {
     time: "7:00 p. m.",
@@ -27,7 +27,6 @@ const wedding = {
   pets: "No es posible, debido a las restricciones de la iglesia y del salón del evento. Agradecemos mucho tu comprensión.",
   arrival: "Recomendamos llegar al menos 15 minutos antes de la hora indicada.",
   celebrationEnd: "La celebración terminará a las 3:00 a. m. Para regresar, te recomendamos tomar un taxi o contar con un conductor elegido si vas a consumir bebidas alcohólicas. Queremos que todos regresen a casa de manera segura.",
-  rsvpDeadline: "Agradecemos que nos confirmes antes del 1 de diciembre de 2026, tanto si podrás acompañarnos como si no. Así podremos organizarlo todo con mucho cariño.",
   transportation: "Los lugares están a unos 10 minutos en carro, aproximadamente. Cada invitado deberá trasladarse por sus propios medios desde Casablanca hasta la sede Santa Ana; no habrá transporte organizado.",
 };
 
@@ -39,6 +38,7 @@ const invitedGuests = JSON.parse(
     ),
   ),
 );
+invitedGuests.push(...JSON.parse(atob("WyJFc3RlYmFuIl0=")));
 const byId = (id) => document.getElementById(id);
 let musicEnabled = true;
 let musicHasStarted = false;
@@ -62,7 +62,6 @@ function populateInvitation() {
   byId("pets-answer").textContent = wedding.pets;
   byId("arrival-answer").textContent = wedding.arrival;
   byId("celebration-end-answer").textContent = wedding.celebrationEnd;
-  byId("rsvp-deadline-answer").textContent = wedding.rsvpDeadline;
   byId("transportation-answer").textContent = wedding.transportation;
 
   const date = new Date(wedding.date);
@@ -129,7 +128,7 @@ function configureRsvp() {
     const label = document.createElement("span");
 
     link.className = "button button--green";
-    link.href = `https://wa.me/${phone}?text=${encodeURIComponent(buildRsvpMessage())}`;
+    link.href = `https://wa.me/${phone}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
     link.dataset.phone = phone;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -152,22 +151,19 @@ function configureRsvp() {
     bubble.setAttribute("stroke-linejoin", "round");
     handset.setAttribute("fill", "currentColor");
     icon.append(bubble, handset);
-    label.textContent = `Confirmar al ${display}`;
+    label.textContent = `${display}`;
     link.append(icon, label);
     contacts.append(link);
   });
 }
 
-function buildRsvpMessage(guestName = "[nombre de la persona invitada]") {
-  return [
-    `¡Hola! Soy ${guestName}. Sobre la invitación de boda de ${wedding.names}:`,
-    "Mi respuesta es: [Sí asistiré / No podré asistir].",
-  ].join("\n");
+function buildWhatsAppMessage(guestName = "[nombre de la persona invitada]") {
+  return `Hola, soy ${guestName}. Tengo la siguiente pregunta o novedad:`;
 }
 
 function personalizeRsvpLinks(guestName) {
   byId("rsvp-contacts").querySelectorAll("a").forEach((link) => {
-    link.href = `https://wa.me/${link.dataset.phone}?text=${encodeURIComponent(buildRsvpMessage(guestName))}`;
+    link.href = `https://wa.me/${link.dataset.phone}?text=${encodeURIComponent(buildWhatsAppMessage(guestName))}`;
   });
 }
 
