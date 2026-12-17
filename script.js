@@ -12,7 +12,7 @@ const wedding = {
   ceremony: {
     time: "3:30 p. m.",
     place: "Casablanca Casa de Retiro",
-    address: "Carrera 14 #153-45, barrio Salado, Ibagué, Tolima. Queda más abajo de Lagos Club ConfaTolima.",
+    address: "Carrera 14 #153-45, barrio Salado, Ibagué, Tolima. Queda más abajo de Lagos Club ComfaTolima.",
   },
   reception: {
     time: "7:00 p. m.",
